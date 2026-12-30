@@ -1,0 +1,337 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #050b18;
+  /* Translucent so the team court shows through every surface */
+  --surface: rgba(10, 18, 36, 0.42);
+  --surface2: rgba(255, 255, 255, 0.14);
+  --text: #f4f7fd;
+  --dim: #ccd7ec;
+  --border: rgba(255, 255, 255, 0.28);
+  --accent: #c9a24b;
+  --on-accent: #14100a;
+  --green: #2ee06f;
+  --orange: #fb8c3c;
+  --radius: 18px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+body {
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Headings sit directly over the court — keep them readable on the wood */
+main h1, main h2 {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Glassmorphism: clear, lightly frosted panels so the team court shows
+   through. Text shadow + a whisper of dark gradient keep copy readable. */
+.glass, .glass-strong, .glass-card {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+.glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03) 55%, rgba(10, 18, 36, 0.16));
+  -webkit-backdrop-filter: blur(11px) saturate(150%);
+  backdrop-filter: blur(11px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.glass-strong {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04) 55%, rgba(8, 14, 30, 0.26));
+  -webkit-backdrop-filter: blur(14px) saturate(155%);
+  backdrop-filter: blur(14px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.glass-card {
+  border-radius: 22px;
+  -webkit-backdrop-filter: blur(12px) saturate(155%);
+  backdrop-filter: blur(12px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.glass-card:hover, .glass-card:focus-within {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* Inline prop-card expansion: grid-rows 0fr→1fr grows the glass card
+   itself to reveal the detail graphs (no modal). */
+.prop-expand {
+  transition: grid-template-rows 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Court crossfade when the team changes */
+@keyframes court-enter {
+  from { opacity: 0; transform: scale(1.045); }
+  to { opacity: 1; transform: scale(1); }
+}
+.court-enter {
+  animation: court-enter 750ms ease both;
+}
+
+/* Cinematic home hero: bank vault with money flowing out, drifting
+   debris/particles, metallic gold headline shimmer. Transform/opacity only.
+   Ambient: vault floats, wheel turns slowly, glow pulses, bills/coins stream
+   out. Clicking "Browse today's props" adds .vault-opening to the hero:
+   wheel spins to unlock, bolts retract, the door swings open on its hinge,
+   then the camera zooms through the doorway (money rushing past, gold flash)
+   and the app lands on the Props page. */
+@keyframes vault-bob {
+  0%, 100% { transform: translateY(0) rotate(-0.4deg); }
+  50% { transform: translateY(-10px) rotate(0.4deg); }
+}
+.vault-float {
+  animation: vault-bob 8s ease-in-out infinite;
+  will-change: transform;
+}
+.vault-zoomer {
+  transition: transform 950ms cubic-bezier(0.7, 0, 0.85, 0.45);
+  will-change: transform;
+}
+.vault-opening .vault-zoomer {
+  transform: scale(5.4);
+  transition-delay: 1180ms;
+}
+@keyframes vault-glow-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.07); }
+}
+.vault-halo {
+  animation: vault-glow-pulse 4.5s ease-in-out infinite;
+  transition: opacity 700ms ease 550ms;
+}
+.vault-opening .vault-halo { opacity: 1; }
+@keyframes vault-rays-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.vault-rays {
+  background: repeating-conic-gradient(from 0deg, rgba(245, 217, 139, 0.16) 0deg 7deg, transparent 7deg 16deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 52%, black 68%, transparent 98%);
+  mask-image: radial-gradient(circle, transparent 52%, black 68%, transparent 98%);
+  animation: vault-rays-spin 52s linear infinite;
+}
+@keyframes vault-core-pulse {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+.vault-interior-core {
+  animation: vault-core-pulse 3.6s ease-in-out infinite;
+}
+/* Door sits a crack ajar at rest (glow seam + money slipping out), then
+   swings wide on its left hinge once the bolts retract. */
+.vault-door {
+  transform: rotateY(-5deg);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform 950ms cubic-bezier(0.65, 0.05, 0.25, 1);
+  will-change: transform;
+}
+.vault-opening .vault-door {
+  transform: rotateY(-112deg);
+  transition-delay: 650ms;
+}
+@keyframes vault-wheel-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes vault-wheel-unlock {
+  0% { transform: rotate(0deg); }
+  78% { transform: rotate(738deg); }
+  100% { transform: rotate(720deg); }
+}
+.vault-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vault-wheel-spin 48s linear infinite;
+}
+.vault-opening .vault-wheel {
+  animation: vault-wheel-unlock 850ms cubic-bezier(0.5, 0, 0.2, 1) forwards;
+}
+.vault-bolt {
+  transition: transform 450ms ease 300ms, opacity 450ms ease 300ms;
+}
+.vault-opening .vault-bolt {
+  transform: translate(var(--ix), var(--iy)) scale(0.55);
+  opacity: 0.2;
+}
+/* Bills and coins streaming out of the vault mouth, fluttering down/out. */
+@keyframes bill-flow {
+  0% { transform: translate(0, 0) rotate(var(--r0)) scale(0.55); opacity: 0; }
+  10% { opacity: 1; }
+  55% {
+    transform: translate(calc(var(--dx) * 0.55), calc(var(--dy) * 0.38 - 30px))
+      rotate(calc((var(--r0) + var(--r1)) / 2)) scale(0.95);
+    opacity: 1;
+  }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--r1)) scale(1.05); opacity: 0; }
+}
+.bill-flow {
+  opacity: 0;
+  animation: bill-flow var(--dur, 6s) ease-in infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+/* Money rushing past the camera during the fly-through. */
+.rush-bill { opacity: 0; }
+@keyframes vault-rush {
+  0% { transform: translate(0, 0) rotate(0deg) scale(0.35); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--r1)) scale(2.4); opacity: 0; }
+}
+.vault-opening .rush-bill {
+  animation: vault-rush 900ms cubic-bezier(0.6, 0, 0.9, 0.5) forwards;
+  animation-delay: calc(1180ms + var(--rd, 0s));
+}
+/* Hero copy steps aside as the vault opens. */
+.hero-fade {
+  transition: opacity 550ms ease, transform 550ms ease;
+}
+.vault-opening .hero-fade {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.985);
+  transition-delay: 500ms;
+  pointer-events: none;
+}
+.vault-flash { opacity: 0; }
+@keyframes vault-flash {
+  0%, 62% { opacity: 0; }
+  88% { opacity: 0.55; }
+  100% { opacity: 0.95; }
+}
+.vault-opening .vault-flash {
+  animation: vault-flash 2150ms ease-in forwards;
+}
+@keyframes hero-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)); }
+  50% { transform: translate3d(var(--dx, 14px), var(--dy, -22px), 0) rotate(calc(var(--rot, 0deg) + 24deg)); }
+}
+.hero-debris {
+  animation: hero-drift var(--dur, 11s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform;
+}
+@keyframes hero-particle {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: var(--o, 0.7); }
+  50% { transform: translate3d(var(--dx, 10px), var(--dy, -30px), 0); opacity: 1; }
+}
+.hero-particle {
+  animation: hero-particle var(--dur, 8s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+@keyframes hero-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.hero-gold-text {
+  background: linear-gradient(100deg, #e9c766 0%, #fff3c4 24%, #f7e08b 42%, #fffbe8 56%, #e8c877 74%, #f9e29c 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-shadow: none;
+  animation: hero-shimmer 7s ease-in-out infinite;
+  filter: drop-shadow(0 2px 0 rgba(122, 90, 24, 0.9)) drop-shadow(0 12px 26px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 22px rgba(232, 200, 119, 0.35));
+}
+@keyframes hero-glow-drift {
+  0%, 100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.12); }
+}
+.hero-glow {
+  animation: hero-glow-drift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prop-expand { transition: none; }
+  .court-enter { animation: none; }
+  .glass-card { transition: none; }
+  .glass-card:hover, .glass-card:focus-within { transform: none; }
+  .hero-debris, .hero-particle, .hero-gold-text, .hero-glow,
+  .vault-float, .vault-halo, .vault-rays, .vault-interior-core,
+  .vault-wheel, .bill-flow, .rush-bill, .vault-flash {
+    animation: none;
+  }
+  .vault-door, .vault-zoomer, .vault-bolt, .hero-fade {
+    transition: none;
+  }
+  /* …but the vault opening itself always plays when "Browse today's props"
+     is clicked: it is a short, user-initiated sequence the user explicitly
+     asked to see, and disabling it made the click jump straight to Props
+     with no animation at all. Ambient/idle motion above stays off. */
+  .vault-opening .vault-door {
+    transition: transform 950ms cubic-bezier(0.65, 0.05, 0.25, 1);
+    transition-delay: 650ms;
+  }
+  .vault-opening .vault-zoomer {
+    transition: transform 950ms cubic-bezier(0.7, 0, 0.85, 0.45);
+    transition-delay: 1180ms;
+  }
+  .vault-opening .vault-bolt {
+    transition: transform 450ms ease 300ms, opacity 450ms ease 300ms;
+  }
+  .vault-opening .hero-fade {
+    transition: opacity 550ms ease, transform 550ms ease;
+    transition-delay: 500ms;
+  }
+  .vault-opening .vault-wheel {
+    animation: vault-wheel-unlock 850ms cubic-bezier(0.5, 0, 0.2, 1) forwards;
+  }
+  .vault-opening .rush-bill {
+    animation: vault-rush 900ms cubic-bezier(0.6, 0, 0.9, 0.5) forwards;
+    animation-delay: calc(1180ms + var(--rd, 0s));
+  }
+  .vault-opening .vault-flash {
+    animation: vault-flash 2150ms ease-in forwards;
+  }
+}
+
+select option {
+  background: #0b1526;
+  color: #f4f7fd;
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
